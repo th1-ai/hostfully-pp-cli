@@ -1,0 +1,368 @@
+{
+  "api_name": "hostfully",
+  "base_url": "https://platform.hostfully.com/api/v3.3",
+  "description": "Hostfully Property Management Platform API v3.",
+  "mcp_ready": "full",
+  "http_transport": "standard",
+  "auth": {
+    "type": "api_key",
+    "header": "X-HOSTFULLY-APIKEY",
+    "in": "header",
+    "env_vars": [
+      "HOSTFULLY_API_KEY"
+    ],
+    "env_var_specs": [
+      {
+        "name": "HOSTFULLY_API_KEY",
+        "kind": "per_call",
+        "required": true,
+        "sensitive": true,
+        "inferred": true
+      }
+    ]
+  },
+  "required_headers": [],
+  "tools": [
+    {
+      "name": "agencies_get-agency",
+      "description": "Get an agency by UID. Required: uid. Returns the Agency.",
+      "method": "GET",
+      "path": "/agencies/{uid}",
+      "params": [
+        {
+          "name": "uid",
+          "type": "string",
+          "location": "path",
+          "description": "Uid",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "agencies_list",
+      "description": "List agencies. Returns array of Agency.",
+      "method": "GET",
+      "path": "/agencies",
+      "params": []
+    },
+    {
+      "name": "guests_list",
+      "description": "List guests by agency. Required: agencyUid. Returns array of Guest.",
+      "method": "GET",
+      "path": "/guests",
+      "params": [
+        {
+          "name": "agencyUid",
+          "type": "string",
+          "location": "query",
+          "description": "Agency uid",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "leads_get",
+      "description": "Retrieve a lead by UID. Required: uid. Returns the Lead.",
+      "method": "GET",
+      "path": "/leads/{uid}",
+      "params": [
+        {
+          "name": "uid",
+          "type": "string",
+          "location": "path",
+          "description": "Uid",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "leads_search",
+      "description": "One of propertyUid, agencyUid, or leadUids parameters is required. Optional: propertyUid, agencyUid, status (plus 4 more). Returns array of Lead.",
+      "method": "GET",
+      "path": "/leads",
+      "params": [
+        {
+          "name": "propertyUid",
+          "type": "string",
+          "location": "query",
+          "description": "Property uid"
+        },
+        {
+          "name": "agencyUid",
+          "type": "string",
+          "location": "query",
+          "description": "Agency uid"
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "location": "query",
+          "description": "Status"
+        },
+        {
+          "name": "startDate",
+          "type": "string",
+          "location": "query",
+          "description": "Start date"
+        },
+        {
+          "name": "endDate",
+          "type": "string",
+          "location": "query",
+          "description": "End date"
+        },
+        {
+          "name": "_limit",
+          "type": "int",
+          "location": "query",
+          "description": "Limit"
+        },
+        {
+          "name": "_cursor",
+          "type": "string",
+          "location": "query",
+          "description": "Cursor"
+        }
+      ]
+    },
+    {
+      "name": "leads_cancel_lead",
+      "description": "Cancel a booking. Required: uid.",
+      "method": "POST",
+      "path": "/leads/{uid}/cancel",
+      "params": [
+        {
+          "name": "uid",
+          "type": "string",
+          "location": "path",
+          "description": "Uid",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "leads_markasbooked_mark-lead-as-booked",
+      "description": "Transform an inquiry into a booking. Required: uid.",
+      "method": "POST",
+      "path": "/leads/{uid}/markasbooked",
+      "params": [
+        {
+          "name": "uid",
+          "type": "string",
+          "location": "path",
+          "description": "Uid",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "messages_create",
+      "description": "Send a message by threadUid or leadUid. Email or direct message accepted. Optional: body, leadUid, threadUid (plus 1 more). Returns the new Message.",
+      "method": "POST",
+      "path": "/messages",
+      "params": [
+        {
+          "name": "body",
+          "type": "string",
+          "location": "body",
+          "description": "Body"
+        },
+        {
+          "name": "leadUid",
+          "type": "string",
+          "location": "body",
+          "description": "Lead uid"
+        },
+        {
+          "name": "threadUid",
+          "type": "string",
+          "location": "body",
+          "description": "Thread uid"
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "location": "body",
+          "description": "Type"
+        }
+      ]
+    },
+    {
+      "name": "messages_get",
+      "description": "Get a message by UID. Required: messageUid. Returns the Message.",
+      "method": "GET",
+      "path": "/messages/{messageUid}",
+      "params": [
+        {
+          "name": "messageUid",
+          "type": "string",
+          "location": "path",
+          "description": "Message uid",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "messages_list",
+      "description": "One of agencyUid, threadUid, or leadUid must be provided. Optional: agencyUid, threadUid, leadUid (plus 2 more). Returns array of Message.",
+      "method": "GET",
+      "path": "/messages",
+      "params": [
+        {
+          "name": "agencyUid",
+          "type": "string",
+          "location": "query",
+          "description": "Agency uid"
+        },
+        {
+          "name": "threadUid",
+          "type": "string",
+          "location": "query",
+          "description": "Thread uid"
+        },
+        {
+          "name": "leadUid",
+          "type": "string",
+          "location": "query",
+          "description": "Lead uid"
+        },
+        {
+          "name": "_limit",
+          "type": "int",
+          "location": "query",
+          "description": "Limit"
+        },
+        {
+          "name": "_cursor",
+          "type": "string",
+          "location": "query",
+          "description": "Cursor"
+        }
+      ]
+    },
+    {
+      "name": "messages_resend_message",
+      "description": "Resend a failed message. Required: messageUid.",
+      "method": "POST",
+      "path": "/messages/{messageUid}/resend",
+      "params": [
+        {
+          "name": "messageUid",
+          "type": "string",
+          "location": "path",
+          "description": "Message uid",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "orders_list",
+      "description": "At least one filter parameter (guestUid, propertyUid, leadUid, or updatedSince) must be provided. Optional: guestUid, propertyUid, leadUid (plus 1 more). Returns array of Order.",
+      "method": "GET",
+      "path": "/orders",
+      "params": [
+        {
+          "name": "guestUid",
+          "type": "string",
+          "location": "query",
+          "description": "Guest uid"
+        },
+        {
+          "name": "propertyUid",
+          "type": "string",
+          "location": "query",
+          "description": "Property uid"
+        },
+        {
+          "name": "leadUid",
+          "type": "string",
+          "location": "query",
+          "description": "Lead uid"
+        },
+        {
+          "name": "updatedSince",
+          "type": "string",
+          "location": "query",
+          "description": "Updated since"
+        }
+      ]
+    },
+    {
+      "name": "owners_get",
+      "description": "Get owner details. Required: uid. Returns the Owner.",
+      "method": "GET",
+      "path": "/owners/{uid}",
+      "params": [
+        {
+          "name": "uid",
+          "type": "string",
+          "location": "path",
+          "description": "Uid",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "owners_list",
+      "description": "List owners by agency. Required: agencyUid. Optional: query. Returns array of Owner.",
+      "method": "GET",
+      "path": "/owners",
+      "params": [
+        {
+          "name": "agencyUid",
+          "type": "string",
+          "location": "query",
+          "description": "Agency uid",
+          "required": true
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "location": "query",
+          "description": "Query"
+        }
+      ]
+    },
+    {
+      "name": "properties_get-property",
+      "description": "Get a property by UID. Required: uid. Returns the Property.",
+      "method": "GET",
+      "path": "/properties/{uid}",
+      "params": [
+        {
+          "name": "uid",
+          "type": "string",
+          "location": "path",
+          "description": "Uid",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "properties_list",
+      "description": "Returns a paginated list of properties the API client can access. Optional: agencyUid, _limit, _cursor.",
+      "method": "GET",
+      "path": "/properties",
+      "params": [
+        {
+          "name": "agencyUid",
+          "type": "string",
+          "location": "query",
+          "description": "Agency uid"
+        },
+        {
+          "name": "_limit",
+          "type": "int",
+          "location": "query",
+          "description": "Limit"
+        },
+        {
+          "name": "_cursor",
+          "type": "string",
+          "location": "query",
+          "description": "Cursor"
+        }
+      ]
+    }
+  ]
+}
